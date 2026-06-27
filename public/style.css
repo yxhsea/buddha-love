@@ -1,0 +1,629 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #fce4ec 0%, #fce4ec 20%, #f3e5f5 50%, #fff3e0 80%, #fce4ec 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  overflow-x: hidden;
+  position: relative;
+  padding: 20px 10px;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 背景气泡 */
+.bubble {
+  position: fixed;
+  border-radius: 50%;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatBubble 8s ease-in-out infinite;
+}
+.bubble:nth-child(1) { width: 120px; height: 120px; background: #FF6B9D; top: 10%; left: 3%; animation-delay: 0s; }
+.bubble:nth-child(2) { width: 80px; height: 80px; background: #FF9F43; top: 60%; left: 5%; animation-delay: 1.5s; }
+.bubble:nth-child(3) { width: 100px; height: 100px; background: #A29BFE; top: 25%; right: 5%; animation-delay: 3s; }
+.bubble:nth-child(4) { width: 60px; height: 60px; background: #FECA57; bottom: 15%; right: 8%; animation-delay: 2s; }
+
+/* 漂浮爱心 */
+.heart-float {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  font-size: 1.4rem;
+  opacity: 0.3;
+  animation: heartFloat 6s ease-in-out infinite;
+}
+.heart-float::before { content: '💗'; }
+.heart-float:nth-child(5) { top: 15%; left: 80%; animation-delay: 0s; font-size: 1rem; }
+.heart-float:nth-child(6) { top: 70%; left: 85%; animation-delay: 2s; font-size: 1.2rem; }
+.heart-float:nth-child(7) { top: 40%; left: 2%; animation-delay: 4s; font-size: 0.9rem; }
+
+@keyframes floatBubble {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-25px) scale(1.08); }
+}
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* ===== Container ===== */
+.container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+}
+
+/* ===== Title ===== */
+.title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #FF4757;
+  margin-bottom: 6px;
+  text-shadow: 2px 2px 0 rgba(255, 107, 157, 0.2);
+  letter-spacing: 3px;
+  animation: titleBounce 2.5s ease-in-out infinite;
+}
+@keyframes titleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #e17055;
+  margin-bottom: 18px;
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+
+/* ===== 佛龛场景 ===== */
+.shrine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+/* 灯笼 */
+.lantern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  animation: lanternSwing 3s ease-in-out infinite;
+  transform-origin: top center;
+}
+.lantern.right { animation-delay: 0.5s; }
+@keyframes lanternSwing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(4deg); }
+  75% { transform: rotate(-4deg); }
+}
+.lantern-body {
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 8px rgba(255, 71, 87, 0.4));
+}
+
+.shrine-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 10px 8px;
+  min-width: 240px;
+}
+
+/* 光晕 */
+.halo {
+  position: absolute;
+  top: 10px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: haloPulse 2s ease-in-out infinite;
+}
+@keyframes haloPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.buddha {
+  font-size: 3.2rem;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+  animation: buddhaFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.3));
+}
+@keyframes buddhaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.buddha-name {
+  font-size: 0.85rem;
+  color: #e17055;
+  font-weight: 700;
+  margin-top: 2px;
+  letter-spacing: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.lotus {
+  font-size: 1.6rem;
+  margin-top: -4px;
+  position: relative;
+  z-index: 1;
+  animation: lotusGlow 2s ease-in-out infinite;
+}
+@keyframes lotusGlow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* ===== 香炉 ===== */
+.incense-area {
+  position: relative;
+  margin-top: 6px;
+  cursor: pointer;
+  z-index: 2;
+}
+.incense-holder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.incense-stick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2px;
+  transition: transform 0.3s;
+}
+.incense-stick.lit .incense-tip {
+  background: #FF4757;
+  box-shadow: 0 0 12px 4px rgba(255, 71, 87, 0.6);
+}
+.incense-stick.lit {
+  transform: translateY(-2px);
+}
+.incense-tip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b2bec3;
+  transition: all 0.5s;
+}
+.incense-body {
+  width: 3px;
+  height: 30px;
+  background: linear-gradient(to bottom, #d4a373, #b5835a);
+  border-radius: 2px;
+}
+.incense-pot {
+  font-size: 1.8rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.1));
+}
+.incense-label {
+  font-size: 0.75rem;
+  color: #a29bfe;
+  margin-top: 2px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.incense-label.lit {
+  color: #FF4757;
+  animation: labelGlow 1s ease-in-out infinite;
+}
+@keyframes labelGlow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* 烟雾 Canvas */
+#smokeCanvas {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 80px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ===== 签筒 ===== */
+.fortune-container {
+  position: relative;
+  margin-top: 4px;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.1s;
+}
+.fortune-container.shaking {
+  animation: shakePot 0.15s ease-in-out infinite;
+}
+@keyframes shakePot {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+.fortune-pot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sticks-group {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: -8px;
+  z-index: 1;
+}
+
+.stick {
+  font-size: 1.6rem;
+  color: #d4a373;
+  line-height: 1;
+  writing-mode: vertical-lr;
+  transform-origin: bottom center;
+  transition: transform 0.3s;
+  user-select: none;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.stick.s1 { transform: rotate(-12deg) translateY(0px); color: #b5835a; }
+.stick.s2 { transform: rotate(-6deg) translateY(-2px); }
+.stick.s3 { transform: rotate(-2deg) translateY(-4px); color: #b5835a; }
+.stick.s4 { transform: rotate(0deg) translateY(-6px); }
+.stick.s5 { transform: rotate(2deg) translateY(-5px); color: #b5835a; }
+.stick.s6 { transform: rotate(6deg) translateY(-3px); }
+.stick.s7 { transform: rotate(10deg) translateY(0px); color: #b5835a; }
+.stick.s8 { transform: rotate(14deg) translateY(-1px); }
+
+.stick.fly-out {
+  animation: flyOut 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes flyOut {
+  0% { transform: rotate(0deg) translateY(0) scale(1); opacity: 1; }
+  100% { transform: rotate(720deg) translateY(-120px) translateX(60px) scale(1.5); opacity: 0; }
+}
+
+.fortune-rim {
+  width: 64px;
+  height: 14px;
+  background: linear-gradient(to bottom, #d4a373, #b5835a);
+  border-radius: 6px 6px 0 0;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+.fortune-label {
+  font-size: 0.75rem;
+  color: #a29bfe;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* 飞签 */
+.flying-stick {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  z-index: 100;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transition: none;
+}
+.flying-stick.show {
+  animation: stickFlyIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes stickFlyIn {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(-30deg); opacity: 0; }
+  50% { transform: translate(-50%, -60%) scale(1.2) rotate(5deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+}
+.flying-stick-body {
+  font-size: 2.8rem;
+  color: #d4a373;
+  writing-mode: vertical-lr;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.flying-stick-number {
+  font-size: 0.85rem;
+  color: #FF4757;
+  font-weight: 700;
+  margin-top: 4px;
+  background: rgba(255,255,255,0.9);
+  padding: 2px 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ===== 操作按钮 ===== */
+.actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.action-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.action-btn:hover::after { opacity: 1; }
+
+.incense-btn {
+  background: linear-gradient(135deg, #FF9F43, #FECA57);
+  box-shadow: 0 4px 16px rgba(255, 159, 67, 0.35);
+  color: #5f3e1a;
+}
+.incense-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 24px rgba(255, 159, 67, 0.45);
+}
+.incense-btn:active { transform: scale(0.95); }
+.incense-btn.lit {
+  background: linear-gradient(135deg, #FF4757, #FF6B9D);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(255, 71, 87, 0.35);
+}
+
+.draw-btn {
+  background: linear-gradient(135deg, #FF6B9D, #A29BFE);
+  box-shadow: 0 4px 16px rgba(255, 107, 157, 0.35);
+}
+.draw-btn:hover:not(:disabled) {
+  transform: scale(1.06);
+  box-shadow: 0 6px 24px rgba(255, 107, 157, 0.45);
+}
+.draw-btn:active:not(:disabled) { transform: scale(0.95); }
+.draw-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-emoji {
+  font-size: 1.3rem;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #b2bec3;
+  min-height: 22px;
+  transition: all 0.3s;
+}
+
+/* ===== 弹窗 ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(5px);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+.modal-overlay.show {
+  display: flex;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 28px;
+  padding: 36px 40px 30px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 380px;
+  width: 90%;
+  position: relative;
+  overflow: hidden;
+}
+.modal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #FF4757, #FF6B9D, #FECA57, #A29BFE);
+}
+@keyframes popIn {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-ribbon {
+  font-size: 1.2rem;
+  font-weight: 800;
+  padding: 4px 20px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.modal-emoji {
+  font-size: 4rem;
+  margin: 8px 0;
+  animation: modalEmojiBounce 0.6s ease 0.2s both;
+}
+@keyframes modalEmojiBounce {
+  0% { transform: scale(0) rotate(-15deg); }
+  60% { transform: scale(1.15) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.modal-sign-text {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #2d3436;
+  margin-bottom: 8px;
+}
+
+.modal-poem {
+  font-size: 1rem;
+  color: #636e72;
+  line-height: 1.8;
+  margin: 8px 0 16px;
+  padding: 10px 16px;
+  background: #fdf6f0;
+  border-radius: 14px;
+  border-left: 3px solid #FF4757;
+  font-style: italic;
+}
+
+.modal-advice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+.advice-label {
+  font-size: 0.8rem;
+  color: #b2bec3;
+  font-weight: 600;
+}
+.advice-text {
+  font-size: 0.95rem;
+  color: #636e72;
+}
+
+.modal-btn {
+  display: inline-block;
+  padding: 13px 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #FF6B9D, #A29BFE);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 16px rgba(162, 155, 254, 0.35);
+  letter-spacing: 2px;
+}
+.modal-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 24px rgba(162, 155, 254, 0.45);
+}
+
+/* ===== 历史记录 ===== */
+.history {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+  padding-bottom: 20px;
+}
+.history-label {
+  font-size: 0.8rem;
+  color: #b2bec3;
+  width: 100%;
+  margin-bottom: 4px;
+}
+.history-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,255,255,0.85);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  animation: historyPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes historyPop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+/* ===== 花瓣 Canvas ===== */
+#petalCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 520px) {
+  .title { font-size: 1.8rem; }
+  .shrine-main { min-width: 200px; }
+  .buddha { font-size: 2.6rem; }
+  .lantern-body { font-size: 1.6rem; }
+  .action-btn { padding: 12px 22px; font-size: 0.95rem; }
+  .modal-card { padding: 28px 20px 24px; }
+  .sticks-group { gap: 1px; }
+  .stick { font-size: 1.3rem; }
+  .fortune-rim { width: 52px; }
+}
